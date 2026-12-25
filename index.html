@@ -7,7 +7,7 @@
   <meta name="description" content="Daily full-stack coding games for React, .NET, C#, SQL, JavaScript, TypeScript, and modern dev tooling. Single player &amp; multiplayer." />
   <meta name="theme-color" content="#0f172a" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="DevArena" />
     <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="icon" type="image/svg+xml" href="./icon.svg" />
@@ -51,12 +51,23 @@
     .code-scroll::-webkit-scrollbar { height: 6px; width: 6px; }
     .code-scroll::-webkit-scrollbar-track { background: rgba(148,163,184,0.12); border-radius: 3px; }
     .code-scroll::-webkit-scrollbar-thumb { background: rgba(148,163,184,0.4); border-radius: 3px; }
+    .safe-top {
+      padding-top: env(safe-area-inset-top, 0px);
+    }
+    .safe-main {
+      padding-bottom: calc(6rem + env(safe-area-inset-bottom, 0px));
+      padding-left: calc(1rem + env(safe-area-inset-left, 0px));
+      padding-right: calc(1rem + env(safe-area-inset-right, 0px));
+    }
+    .safe-toast {
+      bottom: calc(1.25rem + env(safe-area-inset-bottom, 0px));
+    }
   </style>
 </head>
 <body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen font-sans antialiased">
 
   <!-- Top Header -->
-  <header class="sticky top-0 z-30 border-b border-slate-200/80 dark:border-slate-800/80 bg-white/85 dark:bg-slate-950/85 backdrop-blur-md">
+  <header class="safe-top sticky top-0 z-30 border-b border-slate-200/80 dark:border-slate-800/80 bg-white/90 dark:bg-slate-950/90 backdrop-blur-md">
     <div class="max-w-2xl mx-auto px-4 h-14 flex items-center justify-between gap-2">
       <button id="brandBtn" type="button" class="flex items-center gap-2.5 text-left focus:outline-none">
         <span class="w-8 h-8 rounded-xl overflow-hidden flex items-center justify-center shadow-sm shrink-0 border border-slate-700/60">
@@ -103,7 +114,7 @@
   </header>
 
   <!-- Main Container -->
-  <main class="max-w-2xl mx-auto px-4 pt-5 pb-24">
+  <main class="safe-main max-w-2xl mx-auto pt-5">
 
     <!-- Bottom / Inline Nav Tabs (shown on home/stats/settings) -->
     <nav id="mainNav" class="flex gap-1.5 p-1 mb-5 rounded-xl bg-slate-200/70 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
@@ -405,7 +416,7 @@
   </main>
 
   <!-- Toast Notification -->
-  <div id="toast" class="pointer-events-none fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-slate-900 text-white dark:bg-white dark:text-slate-900 text-xs font-semibold shadow-lg opacity-0 transition-opacity duration-200"></div>
+  <div id="toast" class="pointer-events-none safe-toast fixed left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-slate-900 text-white dark:bg-white dark:text-slate-900 text-xs font-semibold shadow-lg opacity-0 transition-opacity duration-200"></div>
 
   <script>
     // =========================================================================

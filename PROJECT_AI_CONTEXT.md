@@ -128,3 +128,4 @@ Every question in `BASE_QUESTIONS`, custom imported packs, and future **v3 AI-ge
 
 - **2026-12-24 (v1.0.0):** Initial release with Single Player, Daily Shared Challenge, 2P Pass & Play, 30-question curated bank, custom JSON pack importer, PWA manifest, GitHub Pages workflow, and this AI context file.
 - **2026-12-25 (v1.0.1):** Updated app logo and PWA `icon.svg` to the custom watermark-free **Full-Stack Layers** isometric SVG (cyan/indigo palette).
+- **2026-12-25 (v1.0.2):** Fixed iOS PWA header overlap under the notch/Dynamic Island by adding `env(safe-area-inset-*)` padding, changing status-bar style to `default`, and bumping service worker cache to `devarena-v1-0-2`.

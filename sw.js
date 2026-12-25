@@ -1,4 +1,4 @@
-const CACHE_NAME = 'devarena-v1';
+const CACHE_NAME = 'devarena-v1-0-2';
 const ASSETS = ['./', './index.html', './manifest.webmanifest', './icon.svg'];
 
 self.addEventListener('install', (event) => {
