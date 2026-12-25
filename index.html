@@ -1,0 +1,1542 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>DevArena — Daily Coding Games</title>
+  <meta name="description" content="Daily full-stack coding games for React, .NET, C#, SQL, JavaScript, TypeScript, and modern dev tooling. Single player &amp; multiplayer." />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="DevArena" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="apple-touch-icon" href="./icon.svg" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+            mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'Liberation Mono', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    html, body {
+      -webkit-tap-highlight-color: transparent;
+      overflow-x: hidden;
+    }
+    pre code {
+      font-size: 0.82rem;
+      line-height: 1.5;
+    }
+    .fade-in {
+      animation: fadeIn 0.22s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .opt-btn {
+      transition: transform 0.08s ease, background-color 0.15s ease, border-color 0.15s ease;
+    }
+    .opt-btn:active:not(:disabled) {
+      transform: scale(0.985);
+    }
+    .code-scroll::-webkit-scrollbar { height: 6px; width: 6px; }
+    .code-scroll::-webkit-scrollbar-track { background: rgba(148,163,184,0.12); border-radius: 3px; }
+    .code-scroll::-webkit-scrollbar-thumb { background: rgba(148,163,184,0.4); border-radius: 3px; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen font-sans antialiased">
+
+  <!-- Top Header -->
+  <header class="sticky top-0 z-30 border-b border-slate-200/80 dark:border-slate-800/80 bg-white/85 dark:bg-slate-950/85 backdrop-blur-md">
+    <div class="max-w-2xl mx-auto px-4 h-14 flex items-center justify-between gap-2">
+      <button id="brandBtn" type="button" class="flex items-center gap-2.5 text-left focus:outline-none">
+        <span class="w-8 h-8 rounded-xl overflow-hidden flex items-center justify-center shadow-sm shrink-0 border border-slate-700/60">
+          <svg class="w-8 h-8" viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="hdrLayersBg" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#09090b"/>
+                <stop offset="100%" stop-color="#0f172a"/>
+              </linearGradient>
+              <linearGradient id="hdrTopSlab" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#22d3ee"/>
+                <stop offset="100%" stop-color="#6366f1"/>
+              </linearGradient>
+            </defs>
+            <rect width="128" height="128" rx="28" fill="url(#hdrLayersBg)"/>
+            <polygon points="64 74 102 56 64 38 26 56" fill="none" stroke="#4f46e5" stroke-width="5" stroke-linejoin="round" opacity="0.55"/>
+            <path d="M26 70 L64 88 L102 70" fill="none" stroke="#38bdf8" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" opacity="0.8"/>
+            <path d="M26 84 L64 102 L102 84" fill="none" stroke="#6366f1" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+            <polygon points="64 62 102 44 64 26 26 44" fill="url(#hdrTopSlab)" fill-opacity="0.2" stroke="url(#hdrTopSlab)" stroke-width="6" stroke-linejoin="round"/>
+            <polyline points="53 39 46 44 53 49" fill="none" stroke="#67e8f9" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+            <polyline points="75 39 82 44 75 49" fill="none" stroke="#67e8f9" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <div>
+          <div class="text-sm font-bold leading-tight tracking-tight">DevArena</div>
+          <div class="text-[11px] text-slate-500 dark:text-slate-400 leading-tight">v1 · Local Bank</div>
+        </div>
+      </button>
+
+      <div class="flex items-center gap-1.5">
+        <span id="streakPill" class="px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-100 text-amber-800 dark:bg-amber-500/15 dark:text-amber-300 border border-amber-200/70 dark:border-amber-500/30">
+          0d streak
+        </span>
+        <button id="soundToggle" type="button" title="Toggle sound" class="w-9 h-9 rounded-lg flex items-center justify-center text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+          <svg id="soundIconOn" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg>
+          <svg id="soundIconOff" class="w-4 h-4 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line></svg>
+        </button>
+        <button id="themeToggle" type="button" title="Toggle theme" class="w-9 h-9 rounded-lg flex items-center justify-center text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+          <svg id="themeIconSun" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+          <svg id="themeIconMoon" class="w-4 h-4 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="max-w-2xl mx-auto px-4 pt-5 pb-24">
+
+    <!-- Bottom / Inline Nav Tabs (shown on home/stats/settings) -->
+    <nav id="mainNav" class="flex gap-1.5 p-1 mb-5 rounded-xl bg-slate-200/70 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+      <button type="button" data-tab="play" class="nav-tab flex-1 py-2 px-3 rounded-lg text-sm font-semibold transition-all">Play</button>
+      <button type="button" data-tab="stats" class="nav-tab flex-1 py-2 px-3 rounded-lg text-sm font-semibold transition-all">Stats</button>
+      <button type="button" data-tab="packs" class="nav-tab flex-1 py-2 px-3 rounded-lg text-sm font-semibold transition-all">Bank &amp; v3</button>
+    </nav>
+
+    <!-- VIEW: PLAY / HOME -->
+    <section id="view-play" class="fade-in space-y-4">
+      <!-- Daily Shared Challenge Card -->
+      <div class="rounded-2xl p-5 bg-gradient-to-br from-indigo-600 via-indigo-600 to-violet-700 text-white shadow-lg shadow-indigo-950/25">
+        <div class="flex items-start justify-between gap-3">
+          <div>
+            <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/15 text-[11px] font-semibold uppercase tracking-wider mb-2">
+              Daily Shared · Multiplayer
+            </div>
+            <h1 class="text-xl font-bold tracking-tight" id="dailyHeading">Today's 5-Round Arena</h1>
+            <p class="text-indigo-100 text-sm mt-1">Same date-seeded questions for you and your friend. Share your emoji scorecard when done.</p>
+          </div>
+          <div id="dailyBadge" class="shrink-0 text-right">
+            <div class="text-xs text-indigo-200 font-medium" id="dailyDateLabel"></div>
+            <div class="text-lg font-bold" id="dailyStatusText">Ready</div>
+          </div>
+        </div>
+        <div class="mt-4 flex flex-wrap gap-2">
+          <button id="startDailyBtn" type="button" class="px-4 py-2.5 rounded-xl bg-white text-indigo-700 font-bold text-sm hover:bg-indigo-50 active:scale-[0.99] transition shadow-sm">
+            Start Daily Challenge
+          </button>
+          <button id="shareDailyLastBtn" type="button" class="hidden px-4 py-2.5 rounded-xl bg-white/15 text-white font-semibold text-sm border border-white/25 hover:bg-white/25 transition">
+            Share Scorecard
+          </button>
+        </div>
+      </div>
+
+      <!-- Mode Grid -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+        <!-- Single Player Practice -->
+        <div class="rounded-2xl p-4 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <span class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-emerald-100 text-emerald-800 dark:bg-emerald-500/15 dark:text-emerald-300">Single Player</span>
+              <span class="text-xs text-slate-400">Practice</span>
+            </div>
+            <h2 class="font-bold text-base">Custom Practice Run</h2>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Pick a stack topic and difficulty ramp to sharpen weak areas.</p>
+            <div class="mt-3 space-y-2.5">
+              <div>
+                <label for="topicSelect" class="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1">Topic</label>
+                <select id="topicSelect" class="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-2.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                  <option value="All">All Topics (Mixed)</option>
+                  <option value="React">React.js</option>
+                  <option value=".NET / C#">.NET / C#</option>
+                  <option value="SQL">SQL</option>
+                  <option value="JavaScript">JavaScript</option>
+                  <option value="TypeScript">TypeScript</option>
+                  <option value="Modern Tech">Modern Tech &amp; Tools</option>
+                </select>
+              </div>
+              <div class="grid grid-cols-2 gap-2">
+                <div>
+                  <label for="diffSelect" class="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1">Difficulty</label>
+                  <select id="diffSelect" class="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-2.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                    <option value="ramp">Gradual Ramp</option>
+                    <option value="1">Warm-up</option>
+                    <option value="2">Mid-level</option>
+                    <option value="3">Senior</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="countSelect" class="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1">Rounds</label>
+                  <select id="countSelect" class="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-2.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                    <option value="5">5 Rounds</option>
+                    <option value="10">10 Rounds</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+          </div>
+          <button id="startSoloBtn" type="button" class="mt-4 w-full py-2.5 rounded-xl bg-slate-900 text-white dark:bg-indigo-600 dark:hover:bg-indigo-500 hover:bg-slate-800 font-semibold text-sm transition">
+            Start Solo Practice
+          </button>
+        </div>
+
+        <!-- 2P Pass & Play -->
+        <div class="rounded-2xl p-4 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <span class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-fuchsia-100 text-fuchsia-800 dark:bg-fuchsia-500/15 dark:text-fuchsia-300">2P Local</span>
+              <span class="text-xs text-slate-400">Same Phone</span>
+            </div>
+            <h2 class="font-bold text-base">Pass &amp; Play Duel</h2>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Take turns on the same 5 questions with a privacy handoff screen, then compare results.</p>
+            <div class="mt-3 space-y-2.5">
+              <div>
+                <label for="p1Name" class="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1">Player 1</label>
+                <input id="p1Name" type="text" maxlength="16" placeholder="You" value="Player 1" class="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-fuchsia-500" />
+              </div>
+              <div>
+                <label for="p2Name" class="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1">Player 2</label>
+                <input id="p2Name" type="text" maxlength="16" placeholder="Friend" value="Friend" class="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-fuchsia-500" />
+              </div>
+            </div>
+          </div>
+          <button id="startDuelBtn" type="button" class="mt-4 w-full py-2.5 rounded-xl bg-fuchsia-600 hover:bg-fuchsia-500 text-white font-semibold text-sm transition">
+            Start 2P Duel
+          </button>
+        </div>
+      </div>
+
+      <!-- Compact Info Strip -->
+      <div class="rounded-xl px-4 py-3 bg-white dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600 dark:text-slate-400">
+        <span><strong class="text-slate-900 dark:text-slate-200" id="bankCountLabel">30</strong> curated questions loaded</span>
+        <span>5 formats: MCQ · Output · Bug Hunt · Code · SQL/Arch</span>
+      </div>
+    </section>
+
+    <!-- VIEW: HANDOFF (Pass & Play between Player 1 and Player 2) -->
+    <section id="view-handoff" class="hidden fade-in">
+      <div class="rounded-2xl p-6 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-center shadow-sm space-y-4">
+        <div class="w-12 h-12 mx-auto rounded-2xl bg-fuchsia-100 dark:bg-fuchsia-500/15 text-fuchsia-600 dark:text-fuchsia-300 flex items-center justify-center">
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+        </div>
+        <h2 class="text-xl font-bold" id="handoffTitle">Pass the phone to Friend</h2>
+        <p class="text-sm text-slate-500 dark:text-slate-400 max-w-sm mx-auto" id="handoffDesc">Player 1's answers are locked in. Tap below when you're ready to play the exact same 5 rounds.</p>
+        <button id="handoffStartBtn" type="button" class="px-6 py-3 rounded-xl bg-fuchsia-600 hover:bg-fuchsia-500 text-white font-bold text-sm transition">
+          I'm Ready — Start My Turn
+        </button>
+      </div>
+    </section>
+
+    <!-- VIEW: ACTIVE QUIZ -->
+    <section id="view-quiz" class="hidden fade-in space-y-4">
+      <div class="flex items-center justify-between gap-2">
+        <button id="quitQuizBtn" type="button" class="text-xs font-semibold text-slate-500 hover:text-slate-900 dark:hover:text-white flex items-center gap-1 py-1">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"></polyline></svg>
+          Exit
+        </button>
+        <div class="text-xs font-semibold text-slate-600 dark:text-slate-300" id="quizMetaLabel">Daily · Round 1/5</div>
+        <div class="text-xs font-mono font-semibold px-2 py-0.5 rounded-md bg-slate-200/80 dark:bg-slate-800 text-slate-700 dark:text-slate-300" id="quizTimer">00:00</div>
+      </div>
+
+      <!-- Progress Bar -->
+      <div class="h-2 w-full rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
+        <div id="progressFill" class="h-full bg-gradient-to-r from-indigo-500 to-violet-500 transition-all duration-300" style="width: 20%"></div>
+      </div>
+
+      <!-- Question Card -->
+      <div class="rounded-2xl p-4 sm:p-5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center gap-1.5" id="qBadges"></div>
+        <h2 class="text-base sm:text-lg font-bold leading-snug" id="qPrompt"></h2>
+
+        <!-- Code Block -->
+        <div id="qCodeWrap" class="hidden rounded-xl overflow-hidden border border-slate-800 bg-slate-950">
+          <div class="flex items-center justify-between px-3 py-1.5 bg-slate-900 border-b border-slate-800 text-[11px] text-slate-400">
+            <span id="qCodeLang" class="font-mono uppercase tracking-wider">code</span>
+            <button id="copyCodeBtn" type="button" class="hover:text-white transition">Copy</button>
+          </div>
+          <pre class="p-3.5 overflow-x-auto code-scroll text-slate-100"><code id="qCode"></code></pre>
+        </div>
+
+        <!-- Hint Toggle -->
+        <div>
+          <button id="hintBtn" type="button" class="text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline">
+            Show hint
+          </button>
+          <p id="hintText" class="hidden mt-1.5 text-xs text-slate-600 dark:text-slate-300 bg-indigo-50 dark:bg-indigo-500/10 border border-indigo-200/70 dark:border-indigo-500/20 rounded-lg px-3 py-2"></p>
+        </div>
+
+        <!-- Multiple-Choice Options -->
+        <div id="qOptions" class="space-y-2.5"></div>
+
+        <!-- Code Challenge Self-Check -->
+        <div id="qChallengeWrap" class="hidden space-y-3">
+          <textarea id="qChallengeInput" rows="4" placeholder="Sketch your approach or snippet here (optional)..." class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 p-3 font-mono text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+          <button id="revealSolutionBtn" type="button" class="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-sm transition">
+            Reveal Reference Solution
+          </button>
+          <div id="challengeSolutionBox" class="hidden space-y-3">
+            <div class="rounded-xl overflow-hidden border border-slate-800 bg-slate-950">
+              <div class="px-3 py-1.5 bg-slate-900 border-b border-slate-800 text-[11px] text-emerald-400 font-mono uppercase">Reference Solution</div>
+              <pre class="p-3.5 overflow-x-auto code-scroll text-emerald-100"><code id="qRefSolution"></code></pre>
+            </div>
+            <p class="text-xs text-slate-500 dark:text-slate-400">How did your solution compare?</p>
+            <div class="grid grid-cols-2 gap-2.5">
+              <button id="selfPassBtn" type="button" class="py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-sm transition">Nailed It (+1)</button>
+              <button id="selfMissBtn" type="button" class="py-2.5 rounded-xl bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 font-semibold text-sm transition">Need Review</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Feedback & Explanation -->
+        <div id="qFeedback" class="hidden rounded-xl p-3.5 text-sm border space-y-1.5">
+          <div class="font-bold" id="qFeedbackTitle"></div>
+          <p class="text-xs sm:text-sm leading-relaxed opacity-95" id="qFeedbackBody"></p>
+        </div>
+
+        <button id="nextQBtn" type="button" class="hidden w-full py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-sm transition">
+          Next Round
+        </button>
+      </div>
+    </section>
+
+    <!-- VIEW: RESULTS -->
+    <section id="view-results" class="hidden fade-in space-y-4">
+      <div class="rounded-2xl p-5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm text-center space-y-3">
+        <div id="resultsBadge" class="inline-flex px-3 py-1 rounded-full text-xs font-semibold bg-indigo-100 text-indigo-700 dark:bg-indigo-500/20 dark:text-indigo-300">Session Complete</div>
+        <h2 class="text-2xl font-bold tracking-tight" id="resultsTitle">4 / 5 Correct!</h2>
+        <p class="text-sm text-slate-500 dark:text-slate-400" id="resultsSubtitle">Completed in 01:42 · +60 XP</p>
+
+        <!-- Emoji Grid -->
+        <div id="resultsEmojiRow" class="text-2xl tracking-widest py-1 select-all"></div>
+
+        <!-- 2P Comparison Box -->
+        <div id="duelResultsBox" class="hidden grid grid-cols-2 gap-3 pt-2"></div>
+
+        <div class="flex flex-wrap justify-center gap-2 pt-2">
+          <button id="shareScoreBtn" type="button" class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-sm transition">
+            Share Scorecard
+          </button>
+          <button id="backHomeBtn" type="button" class="px-4 py-2.5 rounded-xl bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 font-semibold text-sm transition">
+            Back to Home
+          </button>
+        </div>
+      </div>
+
+      <!-- Review List -->
+      <div class="rounded-2xl p-4 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-2.5">
+        <h3 class="text-sm font-bold">Round Breakdown</h3>
+        <div id="resultsReviewList" class="space-y-2"></div>
+      </div>
+    </section>
+
+    <!-- VIEW: STATS -->
+    <section id="view-stats" class="hidden fade-in space-y-4">
+      <div class="grid grid-cols-3 gap-3">
+        <div class="rounded-2xl p-3.5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-center">
+          <div class="text-2xl font-bold text-indigo-600 dark:text-indigo-400" id="statXP">0</div>
+          <div class="text-[11px] font-medium text-slate-500 dark:text-slate-400 mt-0.5">Total XP</div>
+        </div>
+        <div class="rounded-2xl p-3.5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-center">
+          <div class="text-2xl font-bold text-amber-500" id="statStreak">0</div>
+          <div class="text-[11px] font-medium text-slate-500 dark:text-slate-400 mt-0.5">Best Streak</div>
+        </div>
+        <div class="rounded-2xl p-3.5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-center">
+          <div class="text-2xl font-bold text-emerald-500" id="statAcc">0%</div>
+          <div class="text-[11px] font-medium text-slate-500 dark:text-slate-400 mt-0.5">Accuracy</div>
+        </div>
+      </div>
+
+      <div class="rounded-2xl p-4 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-3">
+        <h3 class="text-sm font-bold">Accuracy by Topic</h3>
+        <div id="topicBars" class="space-y-2.5 text-xs"></div>
+      </div>
+
+      <div class="rounded-2xl p-4 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-2.5">
+        <div class="flex items-center justify-between">
+          <h3 class="text-sm font-bold">Recent Sessions</h3>
+          <button id="resetStatsBtn" type="button" class="text-[11px] font-semibold text-rose-500 hover:underline">Reset Stats</button>
+        </div>
+        <div id="historyList" class="space-y-2 text-xs text-slate-500 dark:text-slate-400"></div>
+      </div>
+    </section>
+
+    <!-- VIEW: BANK & V3 ROADMAP -->
+    <section id="view-packs" class="hidden fade-in space-y-4">
+      <div class="rounded-2xl p-4 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-3">
+        <div class="flex items-center justify-between">
+          <h3 class="text-sm font-bold">Question Source</h3>
+          <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-100 text-emerald-800 dark:bg-emerald-500/15 dark:text-emerald-300">v1 Active</span>
+        </div>
+        <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+          Currently running on the built-in curated bank (<strong id="bankTotalDetail">30</strong> questions) plus any custom JSON packs you import. Paste new packs below anytime to expand the game without touching code.
+        </p>
+        <textarea id="packJsonInput" rows="4" placeholder='Paste a JSON array of questions here (matching the v1 schema)...' class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 p-3 font-mono text-[11px] focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+        <div class="flex gap-2">
+          <button id="importPackBtn" type="button" class="flex-1 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-xs transition">
+            Import Question Pack
+          </button>
+          <button id="clearCustomPacksBtn" type="button" class="px-3.5 py-2.5 rounded-xl bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 font-semibold text-xs transition">
+            Clear Custom
+          </button>
+        </div>
+      </div>
+
+      <div class="rounded-2xl p-4 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-2.5">
+        <div class="flex items-center justify-between">
+          <h3 class="text-sm font-bold">Roadmap: v1 → v3 Live AI</h3>
+          <span class="text-[11px] text-slate-400 font-mono">PROJECT_AI_CONTEXT.md</span>
+        </div>
+        <ul class="text-xs text-slate-600 dark:text-slate-400 space-y-2 list-disc pl-4">
+          <li><strong class="text-slate-800 dark:text-slate-200">v1 (Now):</strong> Single player, Wordle-style daily shared challenge, 2P Pass &amp; Play, local streaks/XP, JSON pack importer.</li>
+          <li><strong class="text-slate-800 dark:text-slate-200">v2 (Next):</strong> Automated weekly pack drops, custom PWA icons &amp; offline caching, richer leaderboard history.</li>
+          <li><strong class="text-slate-800 dark:text-slate-200">v3 (Planned):</strong> Serverless Worker calling Gemini API once per day to generate fresh questions, stored in Supabase/Firebase with live 2P room codes.</li>
+        </ul>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="pointer-events-none fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-slate-900 text-white dark:bg-white dark:text-slate-900 text-xs font-semibold shadow-lg opacity-0 transition-opacity duration-200"></div>
+
+  <script>
+    // =========================================================================
+    // 1. CURATED V1 QUESTION BANK (30 verified full-stack questions)
+    // Schema: { id, topic, format, difficulty (1|2|3), prompt, lang, code,
+    //           hint, options[], answerIndex, refSolution, explanation }
+    // =========================================================================
+    const BASE_QUESTIONS = [
+      // --- REACT ---
+      {
+        id: 'react-1', topic: 'React', format: 'Predict Output', difficulty: 1,
+        prompt: 'What number does this button display after a single click?',
+        lang: 'jsx',
+        code: `function Counter() {\n  const [count, setCount] = useState(0);\n  const handleClick = () => {\n    setCount(count + 1);\n    setCount(count + 1);\n  };\n  return <button onClick={handleClick}>{count}</button>;\n}`,
+        hint: 'Both calls read the same snapshot of count inside the event handler.',
+        options: ['0', '1', '2', 'Throws a React error'],
+        answerIndex: 1,
+        explanation: 'State updates are batched and each setCount(count + 1) reads the same stale render snapshot (0). Use functional updates setCount(c => c + 1) to increment twice.'
+      },
+      {
+        id: 'react-2', topic: 'React', format: 'Spot the Bug', difficulty: 2,
+        prompt: 'What subtle bug exists in this effect?',
+        lang: 'jsx',
+        code: `useEffect(() => {\n  const id = setInterval(() => {\n    setSeconds(s => s + 1);\n  }, 1000);\n}, []);`,
+        hint: 'Think about what happens when the component unmounts or runs in Strict Mode.',
+        options: [
+          'Missing cleanup function calling clearInterval(id)',
+          'setSeconds must use seconds + 1 instead of a callback',
+          'useEffect cannot call setInterval directly',
+          'Dependency array must include setSeconds'
+        ],
+        answerIndex: 0,
+        explanation: 'Without returning () => clearInterval(id), the interval leaks after unmount—and in React Strict Mode dev double-mounting, two intervals run at once.'
+      },
+      {
+        id: 'react-3', topic: 'React', format: 'MCQ', difficulty: 2,
+        prompt: 'When using React Server Components, which hook or API can only run inside a Client Component ("use client")?',
+        lang: '',
+        code: '',
+        hint: 'Server Components render once on the server without browser interactivity.',
+        options: ['async/await data fetching', 'useState and onClick handlers', 'Reading environment variables', 'Importing a Markdown parser'],
+        answerIndex: 1,
+        explanation: 'Interactive state (useState, useEffect) and DOM event handlers require JavaScript in the browser, so they must live in Client Components.'
+      },
+      {
+        id: 'react-4', topic: 'React', format: 'Code Challenge', difficulty: 2,
+        prompt: 'Write a tiny useDebouncedValue(value, delay) hook that returns the value only after delay ms of inactivity.',
+        lang: 'jsx',
+        code: `// Example usage:\nconst debouncedQuery = useDebouncedValue(query, 300);`,
+        hint: 'Use useState + useEffect with setTimeout and a cleanup calling clearTimeout.',
+        refSolution: `function useDebouncedValue(value, delay = 300) {\n  const [debounced, setDebounced] = useState(value);\n  useEffect(() => {\n    const timer = setTimeout(() => setDebounced(value), delay);\n    return () => clearTimeout(timer);\n  }, [value, delay]);\n  return debounced;\n}`,
+        explanation: 'Every time value changes before delay expires, the cleanup cancels the previous timeout so only the final stable value commits.'
+      },
+      {
+        id: 'react-5', topic: 'React', format: 'Spot the Bug', difficulty: 3,
+        prompt: 'Users report typing in the search box resets focus on every keystroke. Why?',
+        lang: 'jsx',
+        code: `function Page() {\n  const [query, setQuery] = useState('');\n  function SearchInput() {\n    return <input value={query} onChange={e => setQuery(e.target.value)} />;\n  }\n  return <SearchInput />;\n}`,
+        hint: 'Look at where SearchInput is defined.',
+        options: [
+          'SearchInput is declared inside Page, so React treats it as a new component type each render',
+          'onChange needs event.preventDefault()',
+          'useState cannot hold strings in controlled inputs',
+          'Input requires an explicit key="query" prop'
+        ],
+        answerIndex: 0,
+        explanation: 'Defining a component inside another component creates a brand-new function reference every render, forcing React to unmount and remount the input DOM node (losing focus).'
+      },
+
+      // --- .NET / C# ---
+      {
+        id: 'cs-1', topic: '.NET / C#', format: 'Predict Output', difficulty: 1,
+        prompt: 'What does this C# snippet print?',
+        lang: 'csharp',
+        code: `record User(string Name, int Age);\nvar a = new User("Sam", 25);\nvar b = new User("Sam", 25);\nConsole.WriteLine(a == b);`,
+        hint: 'Think about how C# records implement equality compared to regular classes.',
+        options: ['True', 'False', 'Compile error', 'ReferenceEquals exception'],
+        answerIndex: 0,
+        explanation: 'C# records use value-based equality by default, comparing all properties rather than object references—so a == b evaluates to True.'
+      },
+      {
+        id: 'cs-2', topic: '.NET / C#', format: 'Spot the Bug', difficulty: 2,
+        prompt: 'What is the main risk with this ASP.NET Core code?',
+        lang: 'csharp',
+        code: `public User GetUser(int id)\n{\n    return _httpClient.GetFromJsonAsync<User>($"/users/{id}").Result;\n}`,
+        hint: 'Blocking on async Tasks inside synchronous methods is a classic .NET trap.',
+        options: [
+          'Using .Result blocks the thread and can cause thread-pool starvation or deadlocks',
+          'GetFromJsonAsync does not support string interpolation',
+          'HttpClient cannot deserialize User records',
+          'It always returns null on HTTP 200'
+        ],
+        answerIndex: 0,
+        explanation: 'Make the method async Task<User?> and await GetFromJsonAsync instead of calling .Result, which wastes threads and risks deadlocks under synchronization contexts.'
+      },
+      {
+        id: 'cs-3', topic: '.NET / C#', format: 'MCQ', difficulty: 2,
+        prompt: 'In ASP.NET Core Dependency Injection, which lifetime creates one instance per HTTP request?',
+        lang: '',
+        code: '',
+        hint: 'It sits between Transient (every resolve) and Singleton (entire app lifetime).',
+        options: ['Transient', 'Scoped', 'Singleton', 'Static'],
+        answerIndex: 1,
+        explanation: 'Scoped services are created once per client HTTP request and shared across all classes resolved during that request—ideal for DbContext.'
+      },
+      {
+        id: 'cs-4', topic: '.NET / C#', format: 'Code Challenge', difficulty: 2,
+        prompt: 'Write a LINQ expression to return the top 3 active orders sorted by Total descending, projecting only Id and Total.',
+        lang: 'csharp',
+        code: `record Order(int Id, bool IsActive, decimal Total);\n// Given: List<Order> orders`,
+        hint: 'Chain Where, OrderByDescending, Take, and Select.',
+        refSolution: `var topOrders = orders\n    .Where(o => o.IsActive)\n    .OrderByDescending(o => o.Total)\n    .Take(3)\n    .Select(o => new { o.Id, o.Total })\n    .ToList();`,
+        explanation: 'Deferred execution ensures only matching items are sorted and projected, and ToList() materializes the final 3 items once.'
+      },
+      {
+        id: 'cs-5', topic: '.NET / C#', format: 'MCQ', difficulty: 3,
+        prompt: 'Why should you avoid injecting a Scoped service (like EF Core DbContext) directly into a Singleton service?',
+        lang: '',
+        code: '',
+        hint: 'This anti-pattern is called a captive dependency.',
+        options: [
+          'The Scoped instance gets captured for the app lifetime, causing stale data and thread-safety bugs',
+          'ASP.NET Core silently converts the Singleton into Transient',
+          'Singletons cannot use constructor injection in .NET',
+          'It disables HTTPS redirection'
+        ],
+        answerIndex: 0,
+        explanation: 'A captive dependency lives much longer than intended, breaking per-request isolation and risking concurrent access exceptions on non-thread-safe types like DbContext.'
+      },
+
+      // --- SQL ---
+      {
+        id: 'sql-1', topic: 'SQL', format: 'Spot the Bug', difficulty: 1,
+        prompt: 'Why does this query return 0 rows even when some users have no manager?',
+        lang: 'sql',
+        code: `SELECT name\nFROM employees\nWHERE manager_id = NULL;`,
+        hint: 'NULL represents an unknown value in SQL three-valued logic.',
+        options: [
+          'Must use WHERE manager_id IS NULL',
+          'Must use WHERE manager_id == NULL',
+          'SELECT needs DISTINCT',
+          'NULL cannot be stored in foreign key columns'
+        ],
+        answerIndex: 0,
+        explanation: 'Any comparison with = NULL evaluates to UNKNOWN (not TRUE). Always use IS NULL or IS NOT NULL.'
+      },
+      {
+        id: 'sql-2', topic: 'SQL', format: 'SQL / Arch Puzzle', difficulty: 2,
+        prompt: 'You need the highest-paid employee inside EACH department, keeping ties. Which window function is best?',
+        lang: 'sql',
+        code: `-- Columns: emp_id, dept_id, salary`,
+        hint: 'Compare RANK(), DENSE_RANK(), and ROW_NUMBER() when two employees share the top salary.',
+        options: [
+          'RANK() or DENSE_RANK() OVER (PARTITION BY dept_id ORDER BY salary DESC) = 1',
+          'ROW_NUMBER() OVER (PARTITION BY dept_id ORDER BY salary DESC) = 1',
+          'GROUP BY dept_id HAVING MAX(salary)',
+          'SELECT TOP 1 * FROM employees ORDER BY salary DESC'
+        ],
+        answerIndex: 0,
+        explanation: 'Both RANK() and DENSE_RANK() assign 1 to all tied top earners in a department, whereas ROW_NUMBER() arbitrarily picks just one.'
+      },
+      {
+        id: 'sql-3', topic: 'SQL', format: 'Predict Output', difficulty: 2,
+        prompt: 'Table A has 3 rows, Table B has 2 matching rows for every row in A. How many rows does a LEFT JOIN return?',
+        lang: 'sql',
+        code: `SELECT * FROM A LEFT JOIN B ON A.id = B.a_id;`,
+        hint: 'A LEFT JOIN keeps every matched pair—plus unmatched rows from A.',
+        options: ['3 rows', '5 rows', '6 rows', '2 rows'],
+        answerIndex: 2,
+        explanation: 'Each of the 3 rows in A matches 2 rows in B, producing 3 × 2 = 6 rows. LEFT JOIN multiplies rows when the right side has multiple matches.'
+      },
+      {
+        id: 'sql-4', topic: 'SQL', format: 'Code Challenge', difficulty: 2,
+        prompt: 'Write a SQL query returning departments that have more than 5 employees.',
+        lang: 'sql',
+        code: `-- Table: employees(id, name, dept_id)`,
+        hint: 'Filter aggregated groups with HAVING, not WHERE.',
+        refSolution: `SELECT dept_id, COUNT(*) AS emp_count\nFROM employees\nGROUP BY dept_id\nHAVING COUNT(*) > 5;`,
+        explanation: 'WHERE filters individual rows before grouping; HAVING filters the aggregated groups afterward.'
+      },
+      {
+        id: 'sql-5', topic: 'SQL', format: 'SQL / Arch Puzzle', difficulty: 3,
+        prompt: 'An indexed DateTime column suddenly runs a full table scan. Which WHERE clause caused the index to stop being used?',
+        lang: 'sql',
+        code: `-- Index exists on orders(created_at)`,
+        hint: 'Look for non-SARGable expressions wrapping the indexed column.',
+        options: [
+          'WHERE YEAR(created_at) = 2026',
+          "WHERE created_at >= '2026-01-01' AND created_at < '2027-01-01'",
+          "WHERE created_at >= '2026-06-01'",
+          'ORDER BY created_at DESC'
+        ],
+        answerIndex: 0,
+        explanation: 'Wrapping the column in a function like YEAR(created_at) makes the predicate non-SARGable, preventing a standard B-tree index seek. Use a range predicate instead.'
+      },
+
+      // --- JAVASCRIPT ---
+      {
+        id: 'js-1', topic: 'JavaScript', format: 'Predict Output', difficulty: 1,
+        prompt: 'What order do these console logs print in?',
+        lang: 'js',
+        code: `console.log('A');\nsetTimeout(() => console.log('B'), 0);\nPromise.resolve().then(() => console.log('C'));\nconsole.log('D');`,
+        hint: 'Microtasks (Promises) always drain before macrotasks (setTimeout).',
+        options: ['A, D, C, B', 'A, B, C, D', 'A, C, D, B', 'A, D, B, C'],
+        answerIndex: 0,
+        explanation: 'Synchronous logs run first (A, D), then the microtask queue (Promise: C), and finally the macrotask queue (setTimeout: B).'
+      },
+      {
+        id: 'js-2', topic: 'JavaScript', format: 'Predict Output', difficulty: 1,
+        prompt: 'What does this expression evaluate to?',
+        lang: 'js',
+        code: `console.log(0.1 + 0.2 === 0.3);`,
+        hint: 'IEEE 754 binary floating-point representation.',
+        options: ['true', 'false', 'undefined', 'NaN'],
+        answerIndex: 1,
+        explanation: 'In binary floating point, 0.1 + 0.2 is 0.30000000000000004, so strict equality to 0.3 is false.'
+      },
+      {
+        id: 'js-3', topic: 'JavaScript', format: 'Spot the Bug', difficulty: 2,
+        prompt: 'This loop prints "3, 3, 3" instead of "0, 1, 2". What is the cleanest fix?',
+        lang: 'js',
+        code: `for (var i = 0; i < 3; i++) {\n  setTimeout(() => console.log(i), 10);\n}`,
+        hint: 'var is function-scoped, not block-scoped.',
+        options: [
+          'Replace var with let so each iteration gets its own block-scoped i',
+          'Change 10 to 0 in setTimeout',
+          'Use <= instead of <',
+          'Wrap console.log in Promise.resolve'
+        ],
+        answerIndex: 0,
+        explanation: 'With var, all three callbacks close over the same i (which ends at 3). Changing var to let creates a fresh binding per iteration.'
+      },
+      {
+        id: 'js-4', topic: 'JavaScript', format: 'Code Challenge', difficulty: 2,
+        prompt: 'Write a 1–6 line function groupByKey(items, key) that groups an array of objects by a property name.',
+        lang: 'js',
+        code: `// groupByKey([{role:'dev',n:'A'},{role:'qa',n:'B'}], 'role')\n// => { dev: [...], qa: [...] }`,
+        hint: 'Use reduce() or Object.groupBy() in modern JS.',
+        refSolution: `function groupByKey(items, key) {\n  return items.reduce((acc, item) => {\n    const k = item[key];\n    (acc[k] ??= []).push(item);\n    return acc;\n  }, {});\n}`,
+        explanation: 'Nullish coalescing assignment (??=) initializes each bucket once and works cleanly across environments. (In ES2024+, Object.groupBy(items, x => x[key]) is also built in!)'
+      },
+      {
+        id: 'js-5', topic: 'JavaScript', format: 'Predict Output', difficulty: 3,
+        prompt: 'What does this structured clone vs spread copy output?',
+        lang: 'js',
+        code: `const a = { user: { name: 'Ana' } };\nconst b = { ...a };\nb.user.name = 'Leo';\nconsole.log(a.user.name);`,
+        hint: 'Object spread performs a shallow copy.',
+        options: ['Ana', 'Leo', 'undefined', 'Throws TypeError'],
+        answerIndex: 1,
+        explanation: 'Spread ({ ...a }) only clones top-level properties. Nested objects still share the same reference, so mutating b.user.name also mutates a.user.name. Use structuredClone(a) for a deep copy.'
+      },
+
+      // --- TYPESCRIPT ---
+      {
+        id: 'ts-1', topic: 'TypeScript', format: 'MCQ', difficulty: 1,
+        prompt: 'Why is unknown generally safer than any for typing untrusted API responses?',
+        lang: '',
+        code: '',
+        hint: 'Compare what TypeScript lets you do before checking the type.',
+        options: [
+          'unknown forces you to narrow or validate the type before accessing properties',
+          'unknown converts JSON into classes automatically at runtime',
+          'any cannot be used with async functions',
+          'unknown is faster in V8 at runtime'
+        ],
+        answerIndex: 0,
+        explanation: 'unknown is the type-safe counterpart to any: you must perform runtime checks (or a schema validator like Zod) before using it.'
+      },
+      {
+        id: 'ts-2', topic: 'TypeScript', format: 'Code Challenge', difficulty: 2,
+        prompt: 'Create a UserPreview type from User that keeps only id and name, and makes name optional.',
+        lang: 'ts',
+        code: `interface User {\n  id: number;\n  name: string;\n  email: string;\n  passwordHash: string;\n}`,
+        hint: 'Combine Pick<...> with Partial<...> or an intersection.',
+        refSolution: `type UserPreview = Pick<User, 'id'> & Partial<Pick<User, 'name'>>;`,
+        explanation: 'Composing built-in utility types (Pick, Omit, Partial, Required) keeps DTO types DRY and synced with the base model.'
+      },
+      {
+        id: 'ts-3', topic: 'TypeScript', format: 'Spot the Bug', difficulty: 2,
+        prompt: 'Why does TypeScript allow an invalid property access if you write a careless type assertion?',
+        lang: 'ts',
+        code: `const raw = JSON.parse(apiBody) as { user: { name: string } };\nconsole.log(raw.user.name.toUpperCase());`,
+        hint: 'Does "as" perform any runtime check?',
+        options: [
+          'Type assertions are erased at compile time—no runtime check runs if apiBody is malformed',
+          'JSON.parse always returns a string in TypeScript',
+          'toUpperCase() is invalid on strict strings',
+          'raw must be declared with let'
+        ],
+        answerIndex: 0,
+        explanation: 'TypeScript types disappear at runtime. Using `as` silences the compiler without verifying the payload—validate untrusted data with type guards or Zod.'
+      },
+      {
+        id: 'ts-4', topic: 'TypeScript', format: 'Predict Output', difficulty: 2,
+        prompt: 'Which type does keyof User evaluate to?',
+        lang: 'ts',
+        code: `type User = { id: number; name: string };\ntype K = keyof User;`,
+        hint: 'keyof extracts the union of property names.',
+        options: ["'id' | 'name'", 'number | string', "['id', 'name']", 'string'],
+        answerIndex: 0,
+        explanation: 'keyof produces the literal union of keys ("id" | "name"), which is super helpful for generic helpers and type-safe property lookups.'
+      },
+      {
+        id: 'ts-5', topic: 'TypeScript', format: 'MCQ', difficulty: 3,
+        prompt: 'What is the advantage of the `satisfies` operator over a normal type annotation?',
+        lang: 'ts',
+        code: `const palette = {\n  primary: [99, 102, 241],\n  accent: '#ec4899'\n} satisfies Record<string, string | number[]>;`,
+        hint: 'Think about preserving the narrow inferred types of each property.',
+        options: [
+          'It checks conformance to the type without widening away the exact property types',
+          'It makes the object deeply frozen at runtime',
+          'It disables excess property checks',
+          'It generates runtime JSON schema files'
+        ],
+        answerIndex: 0,
+        explanation: 'With `satisfies`, TypeScript validates the object matches Record<...> while still knowing palette.accent is a string and palette.primary is number[].'
+      },
+
+      // --- MODERN TECH & TOOLS ---
+      {
+        id: 'mod-1', topic: 'Modern Tech', format: 'MCQ', difficulty: 1,
+        prompt: 'In Docker, why should you copy package.json and run npm ci BEFORE copying the rest of your source code?',
+        lang: 'dockerfile',
+        code: `COPY package*.json ./\nRUN npm ci\nCOPY . .`,
+        hint: 'Think about Docker layer caching.',
+        options: [
+          'To reuse the cached dependency layer whenever only app source files change',
+          'Docker refuses to run npm ci if .js files exist',
+          'It reduces the final container RAM usage',
+          'It automatically upgrades outdated packages'
+        ],
+        answerIndex: 0,
+        explanation: 'Docker caches layers sequentially. Separating manifest files from source code avoids reinstalling node_modules on every code edit.'
+      },
+      {
+        id: 'mod-2', topic: 'Modern Tech', format: 'MCQ', difficulty: 2,
+        prompt: 'Which OpenTelemetry concept represents a single timed operation (like one SQL query) inside a distributed request?',
+        lang: '',
+        code: '',
+        hint: 'A Trace is made up of multiple linked units.',
+        options: ['Span', 'Bucket', 'Shard', 'Webhook'],
+        answerIndex: 0,
+        explanation: 'A Trace tracks the end-to-end request across services, while each Span represents an individual timed step inside that trace.'
+      },
+      {
+        id: 'mod-3', topic: 'Modern Tech', format: 'SQL / Arch Puzzle', difficulty: 2,
+        prompt: 'Which OWASP vulnerability does parameterized SQL (instead of string concatenation) directly prevent?',
+        lang: '',
+        code: '',
+        hint: 'User input should never be parsed as SQL commands.',
+        options: ['SQL Injection', 'Cross-Site Request Forgery (CSRF)', 'CORS Misconfiguration', 'Clickjacking'],
+        answerIndex: 0,
+        explanation: 'Parameterized queries separate SQL structure from user-supplied data so input can never alter query syntax.'
+      },
+      {
+        id: 'mod-4', topic: 'Modern Tech', format: 'MCQ', difficulty: 2,
+        prompt: 'You want to undo a commit that has ALREADY been pushed to a shared main branch safely. Which Git command fits best?',
+        lang: '',
+        code: '',
+        hint: 'Avoid rewriting shared commit history.',
+        options: ['git revert <commit>', 'git reset --hard <commit>', 'git clean -fd', 'git branch -D main'],
+        answerIndex: 0,
+        explanation: 'git revert creates a new inverse commit, preserving history so teammates do not hit diverged-branch conflicts.'
+      },
+      {
+        id: 'mod-5', topic: 'Modern Tech', format: 'SQL / Arch Puzzle', difficulty: 3,
+        prompt: 'A public endpoint gets hit twice when a user double-taps "Pay" on flaky mobile Wi-Fi. What pattern prevents duplicate charges?',
+        lang: '',
+        code: '',
+        hint: 'The client sends a unique token with each payment attempt.',
+        options: [
+          'Idempotency key stored server-side per payment request',
+          'Disabling browser cache headers only',
+          'Switching from POST to GET',
+          'Increasing HTTP timeout to 5 minutes'
+        ],
+        answerIndex: 0,
+        explanation: 'An idempotency key lets the server recognize retried requests and return the original result without executing the payment twice.'
+      }
+    ];
+
+    // =========================================================================
+    // 2. STATE, STORAGE & HELPERS
+    // =========================================================================
+    const STORAGE_KEYS = {
+      stats: 'devarena_v1_stats',
+      customPack: 'devarena_v1_custom_pack',
+      theme: 'devarena_v1_theme',
+      sound: 'devarena_v1_sound'
+    };
+
+    const safeGet = (k, fallback) => {
+      try {
+        const raw = localStorage.getItem(k);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch { return fallback; }
+    };
+    const safeSet = (k, val) => {
+      try { localStorage.setItem(k, JSON.stringify(val)); } catch {}
+    };
+
+    let stats = safeGet(STORAGE_KEYS.stats, {
+      xp: 0,
+      streak: 0,
+      bestStreak: 0,
+      lastDailyDate: null,
+      lastDailyResult: null, // { date, score, total, emojis, timeSec }
+      totalCorrect: 0,
+      totalAnswered: 0,
+      byTopic: {},
+      history: []
+    });
+
+    let customQuestions = safeGet(STORAGE_KEYS.customPack, []);
+    let soundEnabled = safeGet(STORAGE_KEYS.sound, true);
+    let currentTab = 'play';
+
+    // Active game session state
+    let session = null;
+    let timerInterval = null;
+
+    function getAllQuestions() {
+      return [...BASE_QUESTIONS, ...customQuestions];
+    }
+
+    function getTodayKey() {
+      const d = new Date();
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      return `${y}-${m}-${day}`;
+    }
+
+    // Deterministic seeded RNG (Mulberry32) so both players get identical Daily Challenge
+    function hashString(str) {
+      let h = 2166136261 >>> 0;
+      for (let i = 0; i < str.length; i++) {
+        h ^= str.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+      return h >>> 0;
+    }
+    function seededRandom(seed) {
+      let a = seed >>> 0;
+      return function() {
+        a |= 0; a = (a + 0x6D2B79F5) | 0;
+        let t = Math.imul(a ^ (a >>> 15), 1 | a);
+        t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      };
+    }
+    function shuffleWith(arr, rng) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(rng() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    // Pick 5 questions covering distinct formats with gradual difficulty ramp
+    function buildDailySet(dateKey) {
+      const all = getAllQuestions();
+      const rng = seededRandom(hashString('devarena-daily-' + dateKey));
+      const formats = ['MCQ', 'Predict Output', 'Spot the Bug', 'Code Challenge', 'SQL / Arch Puzzle'];
+      const picked = [];
+      const usedIds = new Set();
+
+      formats.forEach(fmt => {
+        const pool = shuffleWith(all.filter(q => q.format === fmt && !usedIds.has(q.id)), rng);
+        if (pool.length) {
+          picked.push(pool[0]);
+          usedIds.add(pool[0].id);
+        }
+      });
+
+      // Fallback fill if a custom bank is missing formats
+      const leftovers = shuffleWith(all.filter(q => !usedIds.has(q.id)), rng);
+      while (picked.length < 5 && leftovers.length) picked.push(leftovers.shift());
+
+      // Sort gently by difficulty so it ramps up
+      return picked.sort((a, b) => (a.difficulty || 1) - (b.difficulty || 1));
+    }
+
+    function buildSoloSet(topic, diff, count) {
+      let pool = getAllQuestions();
+      if (topic !== 'All') pool = pool.filter(q => q.topic === topic);
+      if (diff !== 'ramp') pool = pool.filter(q => String(q.difficulty) === String(diff));
+      if (!pool.length) pool = getAllQuestions();
+
+      const shuffled = shuffleWith(pool, Math.random);
+      const selected = shuffled.slice(0, Math.min(count, shuffled.length));
+      if (diff === 'ramp') selected.sort((a, b) => (a.difficulty || 1) - (b.difficulty || 1));
+      return selected;
+    }
+
+    function formatTime(sec) {
+      const m = String(Math.floor(sec / 60)).padStart(2, '0');
+      const s = String(sec % 60).padStart(2, '0');
+      return `${m}:${s}`;
+    }
+
+    // Subtle synthesized Web Audio feedback
+    let audioCtx = null;
+    function playTone(type) {
+      if (!soundEnabled) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        const now = audioCtx.currentTime;
+        if (type === 'correct') {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(523, now);
+          osc.frequency.exponentialRampToValueAtTime(784, now + 0.12);
+          gain.gain.setValueAtTime(0.08, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.2);
+          osc.start(now); osc.stop(now + 0.22);
+        } else if (type === 'wrong') {
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(220, now);
+          osc.frequency.exponentialRampToValueAtTime(150, now + 0.18);
+          gain.gain.setValueAtTime(0.05, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+          osc.start(now); osc.stop(now + 0.24);
+        } else if (type === 'win') {
+          [523, 659, 784, 1046].forEach((freq, idx) => {
+            const o = audioCtx.createOscillator();
+            const g = audioCtx.createGain();
+            o.type = 'triangle'; o.connect(g); g.connect(audioCtx.destination);
+            const t = now + idx * 0.08;
+            o.frequency.setValueAtTime(freq, t);
+            g.gain.setValueAtTime(0.07, t);
+            g.gain.exponentialRampToValueAtTime(0.001, t + 0.25);
+            o.start(t); o.stop(t + 0.27);
+          });
+        }
+      } catch {}
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('opacity-0');
+      el.classList.add('opacity-100');
+      clearTimeout(el._t);
+      el._t = setTimeout(() => {
+        el.classList.remove('opacity-100');
+        el.classList.add('opacity-0');
+      }, 2200);
+    }
+
+    function copyText(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        return navigator.clipboard.writeText(text).catch(() => fallbackCopy(text));
+      }
+      fallbackCopy(text);
+      return Promise.resolve();
+    }
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch {}
+      document.body.removeChild(ta);
+    }
+
+    // =========================================================================
+    // 3. UI NAVIGATION & THEME
+    // =========================================================================
+    const views = ['play', 'stats', 'packs', 'quiz', 'handoff', 'results'];
+    function showView(name) {
+      views.forEach(v => {
+        document.getElementById('view-' + v).classList.toggle('hidden', v !== name);
+      });
+      const showNav = ['play', 'stats', 'packs'].includes(name);
+      document.getElementById('mainNav').classList.toggle('hidden', !showNav);
+      if (showNav) {
+        currentTab = name;
+        updateNavTabs();
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function updateNavTabs() {
+      document.querySelectorAll('.nav-tab').forEach(btn => {
+        const active = btn.dataset.tab === currentTab;
+        btn.className = 'nav-tab flex-1 py-2 px-3 rounded-lg text-sm font-semibold transition-all ' +
+          (active
+            ? 'bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-sm'
+            : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white');
+      });
+    }
+
+    function applyTheme(theme) {
+      const isDark = theme === 'dark';
+      document.documentElement.classList.toggle('dark', isDark);
+      document.getElementById('themeIconSun').classList.toggle('hidden', !isDark);
+      document.getElementById('themeIconMoon').classList.toggle('hidden', isDark);
+      safeSet(STORAGE_KEYS.theme, theme);
+    }
+
+    function applySound(on) {
+      soundEnabled = on;
+      document.getElementById('soundIconOn').classList.toggle('hidden', !on);
+      document.getElementById('soundIconOff').classList.toggle('hidden', on);
+      safeSet(STORAGE_KEYS.sound, on);
+    }
+
+    function refreshHome() {
+      const today = getTodayKey();
+      document.getElementById('dailyDateLabel').textContent = today;
+      const doneToday = stats.lastDailyDate === today && stats.lastDailyResult;
+      document.getElementById('dailyStatusText').textContent = doneToday
+        ? `${stats.lastDailyResult.score}/${stats.lastDailyResult.total}`
+        : 'Ready';
+      document.getElementById('startDailyBtn').textContent = doneToday
+        ? 'Replay Daily Challenge'
+        : 'Start Daily Challenge';
+      document.getElementById('shareDailyLastBtn').classList.toggle('hidden', !doneToday);
+      document.getElementById('streakPill').textContent = `${stats.streak}d streak`;
+      const totalQ = getAllQuestions().length;
+      document.getElementById('bankCountLabel').textContent = totalQ;
+      document.getElementById('bankTotalDetail').textContent = totalQ;
+    }
+
+    function refreshStats() {
+      document.getElementById('statXP').textContent = stats.xp;
+      document.getElementById('statStreak').textContent = stats.bestStreak;
+      const acc = stats.totalAnswered ? Math.round((stats.totalCorrect / stats.totalAnswered) * 100) : 0;
+      document.getElementById('statAcc').textContent = `${acc}%`;
+
+      const topics = ['React', '.NET / C#', 'SQL', 'JavaScript', 'TypeScript', 'Modern Tech'];
+      const barsEl = document.getElementById('topicBars');
+      barsEl.innerHTML = topics.map(t => {
+        const rec = stats.byTopic[t] || { c: 0, n: 0 };
+        const pct = rec.n ? Math.round((rec.c / rec.n) * 100) : 0;
+        return `
+          <div>
+            <div class="flex justify-between mb-1">
+              <span class="font-semibold text-slate-700 dark:text-slate-200">${t}</span>
+              <span class="text-slate-500">${rec.c}/${rec.n} (${pct}%)</span>
+            </div>
+            <div class="h-2 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
+              <div class="h-full rounded-full bg-indigo-500 transition-all" style="width:${pct}%"></div>
+            </div>
+          </div>`;
+      }).join('');
+
+      const histEl = document.getElementById('historyList');
+      if (!stats.history.length) {
+        histEl.innerHTML = '<p class="text-slate-400">No sessions completed yet. Play your first round!</p>';
+      } else {
+        histEl.innerHTML = stats.history.slice(0, 8).map(h => `
+          <div class="flex items-center justify-between py-2 border-b last:border-0 border-slate-100 dark:border-slate-800">
+            <div>
+              <div class="font-semibold text-slate-800 dark:text-slate-200">${h.mode}</div>
+              <div class="text-[11px] text-slate-400">${h.date} · ${formatTime(h.timeSec)}</div>
+            </div>
+            <div class="text-right">
+              <div class="font-bold text-slate-900 dark:text-white">${h.score}/${h.total}</div>
+              <div class="text-xs tracking-wider">${h.emojis}</div>
+            </div>
+          </div>`).join('');
+      }
+    }
+
+    // =========================================================================
+    // 4. GAME ENGINE
+    // =========================================================================
+    function startTimer() {
+      stopTimer();
+      session.startedAt = Date.now();
+      document.getElementById('quizTimer').textContent = '00:00';
+      timerInterval = setInterval(() => {
+        const sec = Math.floor((Date.now() - session.startedAt) / 1000);
+        document.getElementById('quizTimer').textContent = formatTime(sec);
+      }, 500);
+    }
+    function stopTimer() {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+    }
+
+    function beginSession({ mode, questions, players }) {
+      session = {
+        mode, // 'Daily Challenge' | 'Solo Practice' | '2P Duel'
+        questions,
+        players, // [{ name, answers: [], score: 0, timeSec: 0 }]
+        playerIdx: 0,
+        qIdx: 0,
+        answered: false,
+        startedAt: Date.now()
+      };
+      startTimer();
+      showView('quiz');
+      renderQuestion();
+    }
+
+    function diffLabel(d) {
+      if (d === 1) return { text: 'Warm-up', cls: 'bg-emerald-100 text-emerald-800 dark:bg-emerald-500/15 dark:text-emerald-300' };
+      if (d === 2) return { text: 'Mid-level', cls: 'bg-amber-100 text-amber-800 dark:bg-amber-500/15 dark:text-amber-300' };
+      return { text: 'Senior', cls: 'bg-rose-100 text-rose-800 dark:bg-rose-500/15 dark:text-rose-300' };
+    }
+
+    function renderQuestion() {
+      const q = session.questions[session.qIdx];
+      const player = session.players[session.playerIdx];
+      const total = session.questions.length;
+      session.answered = false;
+
+      const metaPrefix = session.mode === '2P Duel' ? `${player.name} · ` : `${session.mode} · `;
+      document.getElementById('quizMetaLabel').textContent = `${metaPrefix}Round ${session.qIdx + 1}/${total}`;
+      document.getElementById('progressFill').style.width = `${((session.qIdx + 1) / total) * 100}%`;
+
+      const dl = diffLabel(q.difficulty || 1);
+      document.getElementById('qBadges').innerHTML = `
+        <span class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-indigo-100 text-indigo-700 dark:bg-indigo-500/20 dark:text-indigo-300">${q.topic}</span>
+        <span class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300">${q.format}</span>
+        <span class="px-2 py-0.5 rounded-md text-[11px] font-semibold ${dl.cls}">${dl.text}</span>
+      `;
+
+      document.getElementById('qPrompt').textContent = q.prompt;
+
+      // Code block
+      const codeWrap = document.getElementById('qCodeWrap');
+      if (q.code && q.code.trim()) {
+        codeWrap.classList.remove('hidden');
+        document.getElementById('qCodeLang').textContent = q.lang || 'code';
+        document.getElementById('qCode').textContent = q.code;
+      } else {
+        codeWrap.classList.add('hidden');
+      }
+
+      // Hint
+      const hintBtn = document.getElementById('hintBtn');
+      const hintText = document.getElementById('hintText');
+      hintText.classList.add('hidden');
+      if (q.hint) {
+        hintBtn.classList.remove('hidden');
+        hintBtn.textContent = 'Show hint';
+        hintText.textContent = q.hint;
+      } else {
+        hintBtn.classList.add('hidden');
+      }
+
+      // Hide feedback & next button
+      document.getElementById('qFeedback').classList.add('hidden');
+      const nextBtn = document.getElementById('nextQBtn');
+      nextBtn.classList.add('hidden');
+      nextBtn.textContent = session.qIdx + 1 < total ? 'Next Round' : (session.mode === '2P Duel' && session.playerIdx === 0 ? 'Finish Turn' : 'See Results');
+
+      const optsEl = document.getElementById('qOptions');
+      const chalEl = document.getElementById('qChallengeWrap');
+
+      if (q.format === 'Code Challenge') {
+        optsEl.classList.add('hidden');
+        chalEl.classList.remove('hidden');
+        document.getElementById('qChallengeInput').value = '';
+        document.getElementById('challengeSolutionBox').classList.add('hidden');
+        document.getElementById('revealSolutionBtn').classList.remove('hidden');
+        document.getElementById('qRefSolution').textContent = q.refSolution || '';
+      } else {
+        chalEl.classList.add('hidden');
+        optsEl.classList.remove('hidden');
+        optsEl.innerHTML = '';
+        q.options.forEach((opt, idx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'opt-btn w-full text-left px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 hover:border-indigo-400 dark:hover:border-indigo-500 text-sm font-medium flex items-start gap-3';
+          btn.innerHTML = `<span class="w-6 h-6 shrink-0 rounded-md bg-slate-200 dark:bg-slate-800 text-xs font-bold flex items-center justify-center mt-0.5">${String.fromCharCode(65 + idx)}</span><span class="leading-snug">${escapeHtml(opt)}</span>`;
+          btn.addEventListener('click', () => handleOptionSelect(idx, btn));
+          optsEl.appendChild(btn);
+        });
+      }
+    }
+
+    function escapeHtml(s) {
+      return String(s).replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+    }
+
+    function recordAnswer(correct) {
+      const q = session.questions[session.qIdx];
+      const player = session.players[session.playerIdx];
+      player.answers.push({ qId: q.id, topic: q.topic, format: q.format, correct });
+      if (correct) player.score++;
+
+      // Only update personal stats for Player 1 (you)
+      if (session.playerIdx === 0) {
+        stats.totalAnswered++;
+        if (correct) stats.totalCorrect++;
+        if (!stats.byTopic[q.topic]) stats.byTopic[q.topic] = { c: 0, n: 0 };
+        stats.byTopic[q.topic].n++;
+        if (correct) stats.byTopic[q.topic].c++;
+      }
+
+      playTone(correct ? 'correct' : 'wrong');
+
+      const fb = document.getElementById('qFeedback');
+      fb.classList.remove('hidden');
+      fb.className = 'rounded-xl p-3.5 text-sm border space-y-1.5 ' + (correct
+        ? 'bg-emerald-50 border-emerald-200 text-emerald-900 dark:bg-emerald-500/10 dark:border-emerald-500/30 dark:text-emerald-200'
+        : 'bg-rose-50 border-rose-200 text-rose-900 dark:bg-rose-500/10 dark:border-rose-500/30 dark:text-rose-200');
+      document.getElementById('qFeedbackTitle').textContent = correct ? 'Correct!' : 'Not quite — here is why:';
+      document.getElementById('qFeedbackBody').textContent = q.explanation;
+
+      document.getElementById('nextQBtn').classList.remove('hidden');
+    }
+
+    function handleOptionSelect(idx) {
+      if (session.answered) return;
+      session.answered = true;
+      const q = session.questions[session.qIdx];
+      const correct = idx === q.answerIndex;
+
+      const btns = document.querySelectorAll('#qOptions button');
+      btns.forEach((b, i) => {
+        b.disabled = true;
+        b.classList.remove('hover:border-indigo-400', 'dark:hover:border-indigo-500');
+        if (i === q.answerIndex) {
+          b.className = 'opt-btn w-full text-left px-4 py-3 rounded-xl border-2 border-emerald-500 bg-emerald-50 dark:bg-emerald-500/15 text-sm font-semibold flex items-start gap-3 text-emerald-900 dark:text-emerald-100';
+        } else if (i === idx && !correct) {
+          b.className = 'opt-btn w-full text-left px-4 py-3 rounded-xl border-2 border-rose-500 bg-rose-50 dark:bg-rose-500/15 text-sm font-semibold flex items-start gap-3 text-rose-900 dark:text-rose-100';
+        } else {
+          b.classList.add('opacity-50');
+        }
+      });
+
+      recordAnswer(correct);
+    }
+
+    function advanceSession() {
+      const player = session.players[session.playerIdx];
+      if (session.qIdx + 1 < session.questions.length) {
+        session.qIdx++;
+        renderQuestion();
+        return;
+      }
+
+      // Current player finished
+      stopTimer();
+      player.timeSec = Math.max(1, Math.floor((Date.now() - session.startedAt) / 1000));
+
+      if (session.mode === '2P Duel' && session.playerIdx === 0) {
+        session.playerIdx = 1;
+        session.qIdx = 0;
+        document.getElementById('handoffTitle').textContent = `Pass phone to ${session.players[1].name}`;
+        document.getElementById('handoffDesc').textContent = `${session.players[0].name}'s answers are locked in. Tap below when you're ready for the same ${session.questions.length} rounds.`;
+        showView('handoff');
+        return;
+      }
+
+      finishSession();
+    }
+
+    function finishSession() {
+      const p1 = session.players[0];
+      const total = session.questions.length;
+      const emojis = p1.answers.map(a => a.correct ? '🟩' : '🟥').join('');
+      const today = getTodayKey();
+      const xpEarned = p1.score * 15 + 10;
+
+      stats.xp += xpEarned;
+
+      if (session.mode === 'Daily Challenge') {
+        if (stats.lastDailyDate !== today) {
+          const yday = new Date(Date.now() - 86400000);
+          const yKey = `${yday.getFullYear()}-${String(yday.getMonth() + 1).padStart(2, '0')}-${String(yday.getDate()).padStart(2, '0')}`;
+          stats.streak = stats.lastDailyDate === yKey ? stats.streak + 1 : 1;
+          stats.bestStreak = Math.max(stats.bestStreak, stats.streak);
+          stats.lastDailyDate = today;
+        }
+        stats.lastDailyResult = { date: today, score: p1.score, total, emojis, timeSec: p1.timeSec };
+      }
+
+      stats.history.unshift({
+        mode: session.mode,
+        date: today,
+        score: p1.score,
+        total,
+        emojis,
+        timeSec: p1.timeSec
+      });
+      stats.history = stats.history.slice(0, 20);
+      safeSet(STORAGE_KEYS.stats, stats);
+      refreshHome();
+
+      playTone('win');
+
+      // Render Results View
+      document.getElementById('resultsBadge').textContent = session.mode;
+      const duelBox = document.getElementById('duelResultsBox');
+
+      if (session.mode === '2P Duel') {
+        const p2 = session.players[1];
+        let winnerText = "It's a Tie!";
+        if (p1.score > p2.score || (p1.score === p2.score && p1.timeSec < p2.timeSec)) winnerText = `${p1.name} Wins!`;
+        else if (p2.score > p1.score || (p2.score === p1.score && p2.timeSec < p1.timeSec)) winnerText = `${p2.name} Wins!`;
+
+        document.getElementById('resultsTitle').textContent = winnerText;
+        document.getElementById('resultsSubtitle').textContent = `Tie-breaker: fastest time · +${xpEarned} XP`;
+        document.getElementById('resultsEmojiRow').textContent = '';
+
+        duelBox.classList.remove('hidden');
+        duelBox.innerHTML = [p1, p2].map(p => `
+          <div class="rounded-xl p-3.5 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
+            <div class="text-xs font-semibold text-slate-500">${escapeHtml(p.name)}</div>
+            <div class="text-2xl font-bold mt-0.5">${p.score}/${total}</div>
+            <div class="text-[11px] text-slate-400 font-mono">${formatTime(p.timeSec)}</div>
+            <div class="text-sm tracking-wider mt-1">${p.answers.map(a => a.correct ? '🟩' : '🟥').join('')}</div>
+          </div>`).join('');
+      } else {
+        duelBox.classList.add('hidden');
+        document.getElementById('resultsTitle').textContent = `${p1.score} / ${total} Correct!`;
+        document.getElementById('resultsSubtitle').textContent = `Time ${formatTime(p1.timeSec)} · +${xpEarned} XP`;
+        document.getElementById('resultsEmojiRow').textContent = emojis;
+      }
+
+      document.getElementById('resultsReviewList').innerHTML = session.questions.map((q, i) => {
+        const a1 = p1.answers[i];
+        const a2 = session.players[1] ? session.players[1].answers[i] : null;
+        return `
+          <div class="flex items-start justify-between gap-3 p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-100 dark:border-slate-800 text-xs">
+            <div>
+              <div class="font-semibold text-slate-800 dark:text-slate-200">${i + 1}. ${q.topic} · ${q.format}</div>
+              <div class="text-slate-500 dark:text-slate-400 line-clamp-1 mt-0.5">${escapeHtml(q.prompt)}</div>
+            </div>
+            <div class="shrink-0 font-mono font-bold">
+              ${a1.correct ? '🟩' : '🟥'}${a2 ? ' ' + (a2.correct ? '🟩' : '🟥') : ''}
+            </div>
+          </div>`;
+      }).join('');
+
+      showView('results');
+    }
+
+    function shareTextPayload(res) {
+      return `DevArena Daily · ${res.date}\nScore: ${res.score}/${res.total} (${formatTime(res.timeSec)})\n${res.emojis}\nStreak: ${stats.streak}d`;
+    }
+
+    function triggerShare(text) {
+      if (navigator.share) {
+        navigator.share({ text }).catch(() => {
+          copyText(text).then(() => showToast('Scorecard copied!'));
+        });
+      } else {
+        copyText(text).then(() => showToast('Scorecard copied to clipboard!'));
+      }
+    }
+
+    // =========================================================================
+    // 5. EVENT BINDINGS
+    // =========================================================================
+    document.querySelectorAll('.nav-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const tab = btn.dataset.tab;
+        if (tab === 'stats') refreshStats();
+        showView(tab);
+      });
+    });
+
+    document.getElementById('brandBtn').addEventListener('click', () => {
+      stopTimer();
+      showView('play');
+      refreshHome();
+    });
+
+    document.getElementById('themeToggle').addEventListener('click', () => {
+      applyTheme(document.documentElement.classList.contains('dark') ? 'light' : 'dark');
+    });
+    document.getElementById('soundToggle').addEventListener('click', () => {
+      applySound(!soundEnabled);
+    });
+
+    document.getElementById('startDailyBtn').addEventListener('click', () => {
+      const qs = buildDailySet(getTodayKey());
+      beginSession({
+        mode: 'Daily Challenge',
+        questions: qs,
+        players: [{ name: 'You', answers: [], score: 0, timeSec: 0 }]
+      });
+    });
+
+    document.getElementById('shareDailyLastBtn').addEventListener('click', () => {
+      if (stats.lastDailyResult) triggerShare(shareTextPayload(stats.lastDailyResult));
+    });
+
+    document.getElementById('startSoloBtn').addEventListener('click', () => {
+      const topic = document.getElementById('topicSelect').value;
+      const diff = document.getElementById('diffSelect').value;
+      const count = parseInt(document.getElementById('countSelect').value, 10) || 5;
+      const qs = buildSoloSet(topic, diff, count);
+      beginSession({
+        mode: 'Solo Practice',
+        questions: qs,
+        players: [{ name: 'You', answers: [], score: 0, timeSec: 0 }]
+      });
+    });
+
+    document.getElementById('startDuelBtn').addEventListener('click', () => {
+      const n1 = (document.getElementById('p1Name').value || 'Player 1').trim();
+      const n2 = (document.getElementById('p2Name').value || 'Friend').trim();
+      const qs = buildDailySet(getTodayKey() + '-duel-' + Math.floor(Math.random() * 10000));
+      beginSession({
+        mode: '2P Duel',
+        questions: qs,
+        players: [
+          { name: n1, answers: [], score: 0, timeSec: 0 },
+          { name: n2, answers: [], score: 0, timeSec: 0 }
+        ]
+      });
+    });
+
+    document.getElementById('handoffStartBtn').addEventListener('click', () => {
+      startTimer();
+      showView('quiz');
+      renderQuestion();
+    });
+
+    document.getElementById('quitQuizBtn').addEventListener('click', () => {
+      stopTimer();
+      showView('play');
+      refreshHome();
+    });
+
+    document.getElementById('copyCodeBtn').addEventListener('click', () => {
+      copyText(document.getElementById('qCode').textContent).then(() => showToast('Snippet copied!'));
+    });
+
+    document.getElementById('hintBtn').addEventListener('click', () => {
+      const ht = document.getElementById('hintText');
+      const hidden = ht.classList.contains('hidden');
+      ht.classList.toggle('hidden', !hidden);
+      document.getElementById('hintBtn').textContent = hidden ? 'Hide hint' : 'Show hint';
+    });
+
+    document.getElementById('revealSolutionBtn').addEventListener('click', () => {
+      document.getElementById('revealSolutionBtn').classList.add('hidden');
+      document.getElementById('challengeSolutionBox').classList.remove('hidden');
+    });
+
+    document.getElementById('selfPassBtn').addEventListener('click', () => {
+      if (session.answered) return;
+      session.answered = true;
+      document.getElementById('selfPassBtn').disabled = true;
+      document.getElementById('selfMissBtn').disabled = true;
+      recordAnswer(true);
+    });
+    document.getElementById('selfMissBtn').addEventListener('click', () => {
+      if (session.answered) return;
+      session.answered = true;
+      document.getElementById('selfPassBtn').disabled = true;
+      document.getElementById('selfMissBtn').disabled = true;
+      recordAnswer(false);
+    });
+
+    document.getElementById('nextQBtn').addEventListener('click', advanceSession);
+
+    document.getElementById('shareScoreBtn').addEventListener('click', () => {
+      if (session.mode === '2P Duel') {
+        const [p1, p2] = session.players;
+        triggerShare(`DevArena 2P Duel · ${getTodayKey()}\n${p1.name}: ${p1.score}/${session.questions.length} (${formatTime(p1.timeSec)})\n${p2.name}: ${p2.score}/${session.questions.length} (${formatTime(p2.timeSec)})`);
+      } else {
+        const p1 = session.players[0];
+        triggerShare(shareTextPayload({
+          date: getTodayKey(),
+          score: p1.score,
+          total: session.questions.length,
+          emojis: p1.answers.map(a => a.correct ? '🟩' : '🟥').join(''),
+          timeSec: p1.timeSec
+        }));
+      }
+    });
+
+    document.getElementById('backHomeBtn').addEventListener('click', () => {
+      showView('play');
+      refreshHome();
+    });
+
+    document.getElementById('resetStatsBtn').addEventListener('click', () => {
+      stats = { xp: 0, streak: 0, bestStreak: 0, lastDailyDate: null, lastDailyResult: null, totalCorrect: 0, totalAnswered: 0, byTopic: {}, history: [] };
+      safeSet(STORAGE_KEYS.stats, stats);
+      refreshStats();
+      refreshHome();
+      showToast('Stats cleared');
+    });
+
+    document.getElementById('importPackBtn').addEventListener('click', () => {
+      const raw = document.getElementById('packJsonInput').value.trim();
+      if (!raw) { showToast('Paste a JSON array first'); return; }
+      try {
+        const parsed = JSON.parse(raw);
+        if (!Array.isArray(parsed) || !parsed.length) throw new Error('Must be non-empty array');
+        const valid = parsed.filter(q => q && q.prompt && q.topic && q.format && q.explanation);
+        if (!valid.length) throw new Error('Missing required fields');
+        customQuestions = [...customQuestions, ...valid];
+        safeSet(STORAGE_KEYS.customPack, customQuestions);
+        document.getElementById('packJsonInput').value = '';
+        refreshHome();
+        showToast(`Imported ${valid.length} question(s)!`);
+      } catch (e) {
+        showToast('Invalid JSON pack format');
+      }
+    });
+
+    document.getElementById('clearCustomPacksBtn').addEventListener('click', () => {
+      customQuestions = [];
+      safeSet(STORAGE_KEYS.customPack, customQuestions);
+      refreshHome();
+      showToast('Custom packs removed');
+    });
+
+    // =========================================================================
+    // 6. BOOTSTRAP
+    // =========================================================================
+    applyTheme(safeGet(STORAGE_KEYS.theme, 'dark'));
+    applySound(soundEnabled);
+    refreshHome();
+    showView('play');
+    if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>

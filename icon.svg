@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="layersBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#09090b"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <linearGradient id="topSlab" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#22d3ee"/>
+      <stop offset="100%" stop-color="#6366f1"/>
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="28" fill="url(#layersBg)"/>
+  <polygon points="64 74 102 56 64 38 26 56" fill="none" stroke="#4f46e5" stroke-width="5" stroke-linejoin="round" opacity="0.55"/>
+  <path d="M26 70 L64 88 L102 70" fill="none" stroke="#38bdf8" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" opacity="0.8"/>
+  <path d="M26 84 L64 102 L102 84" fill="none" stroke="#6366f1" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+  <polygon points="64 62 102 44 64 26 26 44" fill="url(#topSlab)" fill-opacity="0.2" stroke="url(#topSlab)" stroke-width="6" stroke-linejoin="round"/>
+  <polyline points="53 39 46 44 53 49" fill="none" stroke="#67e8f9" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="75 39 82 44 75 49" fill="none" stroke="#67e8f9" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
